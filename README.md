@@ -21,6 +21,8 @@ Twelve thousand lights hover over black water and spell a live countdown to **yo
 
 It isn't only for one night. After January it counts the days to the next one.
 
+[Watch the 31-second video](https://github.com/tony-simons-aiowa/hermes-zero-hour/releases/tag/v1.0.0)
+
 ## Install
 
 ```bash
@@ -63,7 +65,8 @@ Fireworks flash. **Fewer flashes** makes bursts smaller and removes most of the 
 ## Build
 
 ```bash
-npm test   # joins src/ into desktop/plugin.js, then runs the tests
+node build.mjs                       # joins src/ into desktop/plugin.js
+node --test tests/director.test.mjs  # Node 22.7 or newer
 ```
 
 `desktop/plugin.js` is plain concatenated source, not minified. `tests/bench.html` runs the sky in a browser.
