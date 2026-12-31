@@ -1,0 +1,14 @@
+name: zero-hour
+label: Zero Hour
+version: "1.0.0"
+manifest_version: 1
+kind: standalone
+description: "A New Year's Eve sky behind Hermes Desktop: a 3D swarm of lights counts down to your midnight, every tool call your agent makes goes up as a firework, and at zero the year changes."
+author: Tony Simons
+license: MIT
+homepage: https://github.com/tony-simons-aiowa/hermes-zero-hour
+requires_hermes: ">=1.1.2"
+provides_tools: []
+provides_hooks: []
+provides_middleware: []
+requires_env: []

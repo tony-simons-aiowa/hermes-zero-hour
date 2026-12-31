@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Zero Hour bench</title>
+<style>html,body{margin:0;background:#000;height:100%;overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%}</style><canvas id="c"></canvas>
+<script type="module">
+import { createEngine } from '../src/engine.js'
+import { createDirector } from '../src/director.js'
+const q = new URLSearchParams(location.search)
+const engine = createEngine(document.getElementById('c'), { quality: q.get('q') || 'high', capture: true })
+engine.resize(innerWidth, innerHeight, devicePixelRatio)
+let base = q.get('now') ? Date.parse(q.get('now')) : Date.now()
+const started = base
+const director = createDirector(engine, { clock: () => base + engine.time * 1000 })
+Object.assign(engine.view, { x: +(q.get('x') || 0), y: +(q.get('y') || 0) })
+director.begin(); engine.settle()
+window.Z = { engine, director, run(s, fps = 60) { for (let i = 0; i < s * fps; i++) { director.tick(1 / fps); engine.step(1 / fps) } engine.gl.finish() } }
+if (!q.has('hold')) { let l = performance.now(); (function f(n) { const d = Math.min(.05, (n - l) / 1000); l = n; director.tick(d); engine.step(d); requestAnimationFrame(f) })(l) }
+document.title = 'ready'
+</script>
